@@ -21,7 +21,7 @@ const retries: number = config.retries;
 
 #### `SetFields<TObject, TFields>`
 
-Replaces the selected properties of `TObject`, including their value types and modifiers. The properties not listed in `TFields`, including index signatures, stay unchanged. On a union of object types, it applies to each member.
+Replaces the selected properties of `TObject`, including their value types and modifiers. It replaces properties only: every key of `TFields` must be a key of `TObject`. The properties not listed in `TFields`, including index signatures, stay unchanged. On a union of object types, it applies to each member.
 
 ```ts
 type User = {

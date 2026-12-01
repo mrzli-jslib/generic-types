@@ -48,6 +48,18 @@ describe('set-fields', () => {
       }>();
     });
 
+    it('rejects a field that the object does not have', () => {
+      interface Input {
+        id: number;
+      }
+
+      // @ts-expect-error -- `extra` is not a property of `Input`.
+      expectTypeOf<SetFields<Input, { id: string; extra: number }>>().not.toBeNever();
+
+      // @ts-expect-error -- `extra` is not a property of `Input`.
+      expectTypeOf<SetFields<Input, { extra?: number }>>().not.toBeNever();
+    });
+
     it('applies to each member of a union', () => {
       type Input = { kind: 'a'; aa?: number } | { kind: 'b'; bb?: string };
 

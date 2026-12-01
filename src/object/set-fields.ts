@@ -2,8 +2,10 @@ import type { Simplify } from './simplify';
 
 /**
  * Replaces selected properties, including their value types and modifiers.
- * All properties not included in `TFields`, including index signatures, are
- * left unchanged. On a union of object types, it applies to each member.
+ * It replaces properties only: every key of `TFields` must be a key of
+ * `TObject`. All properties not included in `TFields`, including index
+ * signatures, are left unchanged. On a union of object types, it applies to
+ * each member.
  *
  * @example
  * ```ts
@@ -29,7 +31,7 @@ import type { Simplify } from './simplify';
  */
 export type SetFields<
   TObject,
-  TFields extends Partial<Record<keyof TObject, unknown>>,
+  TFields extends Record<Exclude<keyof TFields, keyof TObject>, never>,
 > = TObject extends unknown
   ? Simplify<
       {
