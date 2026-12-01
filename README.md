@@ -1,9 +1,62 @@
 # Generic types
 
-A small collection of reusable generic TypeScript types.
+Reusable generic TypeScript types. The library has only types and no runtime code.
+
+## Usage
+
+```ts
+import type { AnyObject, SetFields, SetRequired } from '@mrzli-jslib/generic-types';
+```
 
 ## API
 
-- [`AnyObject`](src/object/any-object.ts)
-- [`SetFields`](src/object/set-fields.ts)
-- [`SetRequired`](src/object/set-required.ts)
+#### `AnyObject`
+
+An object with string keys and values of any type. Use it when the shape of the object is not known in advance and its values should be usable without type narrowing.
+
+```ts
+const config: AnyObject = { name: 'app', retries: 3 };
+const retries: number = config.retries;
+```
+
+#### `SetFields<TObject, TFields>`
+
+Replaces the selected properties of `TObject`, including their value types and modifiers. The properties not listed in `TFields` stay unchanged.
+
+```ts
+type User = {
+  id: number;
+  readonly name: string;
+  active: boolean;
+};
+
+type EditableUser = SetFields<User, { readonly id: string; name?: string }>;
+// {
+//   readonly id: string;
+//   name?: string;
+//   active: boolean;
+// }
+```
+
+#### `SetRequired<TObject, TKeys>`
+
+Makes the properties `TKeys` of `TObject` required and removes `undefined` from their value types. The other properties stay unchanged.
+
+```ts
+type User = {
+  id?: string;
+  name: string | undefined;
+  age?: number;
+};
+
+type IdentifiedUser = SetRequired<User, 'id' | 'name'>;
+// {
+//   id: string;
+//   name: string;
+//   age?: number;
+// }
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
