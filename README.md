@@ -5,7 +5,13 @@ Reusable generic TypeScript types. The library has only types and no runtime cod
 ## Usage
 
 ```ts
-import type { AnyObject, SetFields, SetRequired, StrictOmit } from '@mrzli-jslib/generic-types';
+import type {
+  AnyObject,
+  SetFields,
+  SetRequired,
+  Simplify,
+  StrictOmit,
+} from '@mrzli-jslib/generic-types';
 ```
 
 ## API
@@ -54,6 +60,18 @@ type IdentifiedUser = SetRequired<User, 'id' | 'name'>;
 //   id: string;
 //   name: string;
 //   age?: number;
+// }
+```
+
+#### `Simplify<TObject>`
+
+Flattens an intersection of object types into a single object type. It keeps the modifiers of the properties and the index signatures.
+
+```ts
+type Flat = Simplify<{ readonly id: number } & { name?: string }>;
+// {
+//   readonly id: number;
+//   name?: string;
 // }
 ```
 
