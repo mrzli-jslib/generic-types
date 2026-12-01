@@ -9,11 +9,11 @@ import type { Simplify } from './simplify';
  *
  * @example
  * ```ts
- * type User = {
+ * interface User {
  *   id: number;
  *   readonly name: string;
  *   active: boolean;
- * };
+ * }
  *
  * type EditableUser = SetFields<
  *   User,

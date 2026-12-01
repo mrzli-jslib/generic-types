@@ -10,11 +10,11 @@ import type { Simplify } from './simplify';
  *
  * @example
  * ```ts
- * type User = {
+ * interface User {
  *   id?: string;
  *   name: string | undefined;
  *   age?: number;
- * };
+ * }
  *
  * type IdentifiedUser = SetRequired<User, 'id' | 'name'>;
  * // {

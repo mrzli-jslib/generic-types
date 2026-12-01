@@ -24,11 +24,11 @@ const retries: number = config.retries;
 Replaces the selected properties of `TObject`, including their value types and modifiers. It replaces properties only: every key of `TFields` must be a key of `TObject`. The properties not listed in `TFields`, including index signatures, stay unchanged. On a union of object types, it applies to each member.
 
 ```ts
-type User = {
+interface User {
   id: number;
   readonly name: string;
   active: boolean;
-};
+}
 
 type EditableUser = SetFields<User, { readonly id: string; name?: string }>;
 // {
@@ -43,11 +43,11 @@ type EditableUser = SetFields<User, { readonly id: string; name?: string }>;
 Makes the properties `TKeys` of `TObject` required and removes `undefined` from their value types. The other properties, including index signatures, stay unchanged. On a union of object types, it applies to each member. A value of type `unknown` or `any` stays as it is, because `undefined` cannot be removed from it.
 
 ```ts
-type User = {
+interface User {
   id?: string;
   name: string | undefined;
   age?: number;
-};
+}
 
 type IdentifiedUser = SetRequired<User, 'id' | 'name'>;
 // {
