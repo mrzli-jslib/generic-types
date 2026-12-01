@@ -1,10 +1,10 @@
 import { describe, expectTypeOf, it } from 'vitest';
 
-import type { SetFields } from '../../../src';
+import type { SetPropertyTypes } from '../../../src';
 
-describe('set-fields', () => {
-  describe('SetFields', () => {
-    it('replaces the value types and modifiers of the fields', () => {
+describe('set-property-types', () => {
+  describe('SetPropertyTypes', () => {
+    it('replaces the value types and modifiers of the properties', () => {
       interface Input {
         id: number;
         readonly name: string;
@@ -12,7 +12,10 @@ describe('set-fields', () => {
         note?: string;
       }
 
-      type Actual = SetFields<Input, { readonly id: string; name?: string; active: boolean }>;
+      type Actual = SetPropertyTypes<
+        Input,
+        { readonly id: string; name?: string; active: boolean }
+      >;
 
       expectTypeOf<Actual>().toEqualTypeOf<{
         readonly id: string;
@@ -22,13 +25,13 @@ describe('set-fields', () => {
       }>();
     });
 
-    it('leaves the object unchanged without fields', () => {
+    it('leaves the object unchanged without properties', () => {
       interface Input {
         readonly id: number;
         name?: string;
       }
 
-      type Actual = SetFields<Input, {}>;
+      type Actual = SetPropertyTypes<Input, {}>;
 
       expectTypeOf<Actual>().toEqualTypeOf<{
         readonly id: number;
@@ -43,7 +46,7 @@ describe('set-fields', () => {
         other: number;
       }
 
-      type Actual = SetFields<Input, { known: string }>;
+      type Actual = SetPropertyTypes<Input, { known: string }>;
 
       expectTypeOf<Actual>().toEqualTypeOf<{
         [key: string]: number | string | undefined;
@@ -58,16 +61,16 @@ describe('set-fields', () => {
       }
 
       // @ts-expect-error -- `extra` is not a property of `Input`.
-      expectTypeOf<SetFields<Input, { id: string; extra: number }>>().not.toBeNever();
+      expectTypeOf<SetPropertyTypes<Input, { id: string; extra: number }>>().not.toBeNever();
 
       // @ts-expect-error -- `extra` is not a property of `Input`.
-      expectTypeOf<SetFields<Input, { extra?: number }>>().not.toBeNever();
+      expectTypeOf<SetPropertyTypes<Input, { extra?: number }>>().not.toBeNever();
     });
 
     it('applies to each member of a union', () => {
       type Input = { kind: 'a'; aa?: number } | { kind: 'b'; bb?: string };
 
-      type Actual = SetFields<Input, { readonly kind: 'c' }>;
+      type Actual = SetPropertyTypes<Input, { readonly kind: 'c' }>;
 
       expectTypeOf<Actual>().toEqualTypeOf<
         { readonly kind: 'c'; aa?: number } | { readonly kind: 'c'; bb?: string }

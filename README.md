@@ -5,14 +5,19 @@ Reusable generic TypeScript types. The library has only types and no runtime cod
 ## Usage
 
 ```ts
-import type { SetFields, SetRequired, Simplify, StrictOmit } from '@mrzli-jslib/generic-types';
+import type {
+  SetPropertyTypes,
+  SetRequired,
+  Simplify,
+  StrictOmit,
+} from '@mrzli-jslib/generic-types';
 ```
 
 ## API
 
-#### `SetFields<TObject, TFields>`
+#### `SetPropertyTypes<TObject, TTypes>`
 
-Replaces the selected properties of `TObject`, including their value types and modifiers. It replaces properties only: every key of `TFields` must be a key of `TObject`. The properties not listed in `TFields`, including index signatures, stay unchanged. On a union of object types, it applies to each member, and the keys must be common to all members.
+Replaces the selected properties of `TObject`, including their value types and modifiers. It replaces properties only: every key of `TTypes` must be a key of `TObject`. The properties not listed in `TTypes`, including index signatures, stay unchanged. On a union of object types, it applies to each member, and the keys must be common to all members.
 
 ```ts
 interface User {
@@ -21,7 +26,7 @@ interface User {
   active: boolean;
 }
 
-type StoredUser = SetFields<User, { readonly id: string; name?: string }>;
+type StoredUser = SetPropertyTypes<User, { readonly id: string; name?: string }>;
 // {
 //   readonly id: string;
 //   name?: string;
