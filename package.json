@@ -1,7 +1,7 @@
 {
   "name": "@mrzli-jslib/generic-types",
   "version": "0.0.0",
-  "description": "Generic types for TypeScript",
+  "description": "Strict utility types for TypeScript objects, with no runtime code.",
   "homepage": "https://github.com/mrzli-jslib/generic-types#readme",
   "bugs": {
     "url": "https://github.com/mrzli-jslib/generic-types/issues"
