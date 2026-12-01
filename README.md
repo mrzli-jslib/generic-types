@@ -5,7 +5,7 @@ Reusable generic TypeScript types. The library has only types and no runtime cod
 ## Usage
 
 ```ts
-import type { AnyObject, SetFields, SetRequired } from '@mrzli-jslib/generic-types';
+import type { AnyObject, SetFields, SetRequired, StrictOmit } from '@mrzli-jslib/generic-types';
 ```
 
 ## API
@@ -55,6 +55,26 @@ type IdentifiedUser = SetRequired<User, 'id' | 'name'>;
 //   name: string;
 //   age?: number;
 // }
+```
+
+#### `StrictOmit<TObject, TKeys>`
+
+Removes the properties `TKeys` from `TObject`. It works like `Omit`, but every key of `TKeys` must be a key of `TObject`, so a misspelled key is a compile error. The other properties, including their modifiers and index signatures, stay unchanged. The result is one flat object type. On a union of object types, it applies to each member, and the keys must be common to all members.
+
+```ts
+interface User {
+  readonly id: string;
+  name: string;
+  age?: number;
+}
+
+type NewUser = StrictOmit<User, 'id'>;
+// {
+//   name: string;
+//   age?: number;
+// }
+
+type Invalid = StrictOmit<User, 'email'>; // compile error: not a key of `User`
 ```
 
 ## License
