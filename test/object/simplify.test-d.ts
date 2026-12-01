@@ -14,7 +14,9 @@ describe('simplify', () => {
         name?: string;
       }
 
-      expectTypeOf<Simplify<First & Second>>().toEqualTypeOf<{
+      type Actual = Simplify<First & Second>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
         [key: string]: number | string | undefined;
         readonly id: number;
         name?: string;

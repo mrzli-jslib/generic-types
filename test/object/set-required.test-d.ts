@@ -11,7 +11,9 @@ describe('set-required', () => {
         age?: number;
       }
 
-      expectTypeOf<SetRequired<Input, 'id' | 'name'>>().toEqualTypeOf<{
+      type Actual = SetRequired<Input, 'id' | 'name'>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
         id: string;
         name: string;
         age?: number;
@@ -24,7 +26,9 @@ describe('set-required', () => {
         readonly name?: string;
       }
 
-      expectTypeOf<SetRequired<Input, 'id'>>().toEqualTypeOf<{
+      type Actual = SetRequired<Input, 'id'>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
         readonly id: string;
         readonly name?: string;
       }>();
@@ -36,7 +40,9 @@ describe('set-required', () => {
         name: string | undefined;
       }
 
-      expectTypeOf<SetRequired<Input, never>>().toEqualTypeOf<{
+      type Actual = SetRequired<Input, never>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
         readonly id?: string;
         name: string | undefined;
       }>();
@@ -49,7 +55,9 @@ describe('set-required', () => {
         other: number;
       }
 
-      expectTypeOf<SetRequired<Input, 'known'>>().toEqualTypeOf<{
+      type Actual = SetRequired<Input, 'known'>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
         [key: string]: number | undefined;
         known: number;
         other: number;
@@ -62,7 +70,9 @@ describe('set-required', () => {
         second?: any;
       }
 
-      expectTypeOf<SetRequired<Input, 'first' | 'second'>>().toEqualTypeOf<{
+      type Actual = SetRequired<Input, 'first' | 'second'>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
         first: unknown;
         second: any;
       }>();
@@ -71,7 +81,9 @@ describe('set-required', () => {
     it('applies to each member of a union', () => {
       type Input = { kind?: 'a'; aa?: number } | { kind?: 'b'; bb?: string };
 
-      expectTypeOf<SetRequired<Input, 'kind'>>().toEqualTypeOf<
+      type Actual = SetRequired<Input, 'kind'>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<
         { kind: 'a'; aa?: number } | { kind: 'b'; bb?: string }
       >();
     });

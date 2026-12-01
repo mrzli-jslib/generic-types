@@ -12,9 +12,9 @@ describe('set-fields', () => {
         note?: string;
       }
 
-      expectTypeOf<
-        SetFields<Input, { readonly id: string; name?: string; active: boolean }>
-      >().toEqualTypeOf<{
+      type Actual = SetFields<Input, { readonly id: string; name?: string; active: boolean }>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
         readonly id: string;
         name?: string;
         active: boolean;
@@ -28,7 +28,9 @@ describe('set-fields', () => {
         name?: string;
       }
 
-      expectTypeOf<SetFields<Input, {}>>().toEqualTypeOf<{
+      type Actual = SetFields<Input, {}>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
         readonly id: number;
         name?: string;
       }>();
@@ -41,7 +43,9 @@ describe('set-fields', () => {
         other: number;
       }
 
-      expectTypeOf<SetFields<Input, { known: string }>>().toEqualTypeOf<{
+      type Actual = SetFields<Input, { known: string }>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
         [key: string]: number | string | undefined;
         known: string;
         other: number;
@@ -63,7 +67,9 @@ describe('set-fields', () => {
     it('applies to each member of a union', () => {
       type Input = { kind: 'a'; aa?: number } | { kind: 'b'; bb?: string };
 
-      expectTypeOf<SetFields<Input, { readonly kind: 'c' }>>().toEqualTypeOf<
+      type Actual = SetFields<Input, { readonly kind: 'c' }>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<
         { readonly kind: 'c'; aa?: number } | { readonly kind: 'c'; bb?: string }
       >();
     });
