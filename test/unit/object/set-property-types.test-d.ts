@@ -55,7 +55,7 @@ describe('set-property-types', () => {
       }>();
     });
 
-    it('rejects a field that the object does not have', () => {
+    it('rejects a property that the object does not have', () => {
       interface Input {
         id: number;
       }
