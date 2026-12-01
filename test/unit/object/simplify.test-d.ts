@@ -22,5 +22,29 @@ describe('simplify', () => {
         name?: string;
       }>();
     });
+
+    it('leaves a plain object unchanged', () => {
+      interface Input {
+        readonly id: number;
+        name?: string;
+      }
+
+      type Actual = Simplify<Input>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<{
+        readonly id: number;
+        name?: string;
+      }>();
+    });
+
+    it('applies to each member of a union', () => {
+      type Input = ({ kind: 'a' } & { aa?: number }) | ({ kind: 'b' } & { readonly bb: string });
+
+      type Actual = Simplify<Input>;
+
+      expectTypeOf<Actual>().toEqualTypeOf<
+        { kind: 'a'; aa?: number } | { kind: 'b'; readonly bb: string }
+      >();
+    });
   });
 });
