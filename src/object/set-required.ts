@@ -18,6 +18,6 @@
  * // }
  * ```
  */
-export type SetRequired<T, Keys extends keyof T> = Omit<T, Keys> & {
-  [Key in Keys]-?: Exclude<T[Key], undefined>;
+export type SetRequired<TObject, TKeys extends keyof TObject> = Omit<TObject, TKeys> & {
+  [TKey in TKeys]-?: Exclude<TObject[TKey], undefined>;
 };

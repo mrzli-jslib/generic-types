@@ -1,6 +1,6 @@
 /**
  * Replaces selected properties, including their value types and modifiers.
- * All properties not included in `Fields` are left unchanged.
+ * All properties not included in `TFields` are left unchanged.
  *
  * @example
  * ```ts
@@ -24,5 +24,8 @@
  * // }
  * ```
  */
-export type SetFields<T, Fields extends Partial<Record<keyof T, unknown>>> = Omit<T, keyof Fields> &
-  Fields;
+export type SetFields<TObject, TFields extends Partial<Record<keyof TObject, unknown>>> = Omit<
+  TObject,
+  keyof TFields
+> &
+  TFields;
