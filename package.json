@@ -32,7 +32,7 @@
     "fix": "bun run fmt && bun run lint:fix",
     "check": "bun run fmt:check && bun run lint",
     "test": "vitest run --passWithNoTests",
-    "coverage": "vitest run --coverage",
+    "coverage": "vitest run --coverage --passWithNoTests",
     "verify": "bun run typecheck && bun run check && bun run test && bun run build",
     "prepare": "bun run build"
   },
