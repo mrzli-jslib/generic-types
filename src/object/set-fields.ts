@@ -15,7 +15,7 @@ import type { Simplify } from './simplify';
  *   active: boolean;
  * }
  *
- * type EditableUser = SetFields<
+ * type StoredUser = SetFields<
  *   User,
  *   {
  *     readonly id: string;

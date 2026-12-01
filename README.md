@@ -30,7 +30,7 @@ interface User {
   active: boolean;
 }
 
-type EditableUser = SetFields<User, { readonly id: string; name?: string }>;
+type StoredUser = SetFields<User, { readonly id: string; name?: string }>;
 // {
 //   readonly id: string;
 //   name?: string;
