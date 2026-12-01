@@ -5,7 +5,7 @@ import type { Simplify } from './simplify';
  * It replaces properties only: every key of `TFields` must be a key of
  * `TObject`. All properties not included in `TFields`, including index
  * signatures, are left unchanged. On a union of object types, it applies to
- * each member.
+ * each member, and the keys must be common to all members.
  *
  * @example
  * ```ts

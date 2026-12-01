@@ -3,7 +3,8 @@ import type { Simplify } from './simplify';
 /**
  * Makes the selected properties required and excludes `undefined` from their
  * value types. All other properties, including index signatures, are left
- * unchanged. On a union of object types, it applies to each member.
+ * unchanged. On a union of object types, it applies to each member, and the
+ * keys must be common to all members.
  *
  * A value of type `unknown` or `any` stays as it is, because `undefined`
  * cannot be removed from it.
