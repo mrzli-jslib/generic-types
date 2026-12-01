@@ -1,6 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest';
 
-import type { AnyObject } from '../../src';
+import type { AnyObject } from '../../../src';
 
 describe('any-object', () => {
   describe('AnyObject', () => {

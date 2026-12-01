@@ -1,6 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest';
 
-import type { SetRequired } from '../../src';
+import type { SetRequired } from '../../../src';
 
 describe('set-required', () => {
   describe('SetRequired', () => {

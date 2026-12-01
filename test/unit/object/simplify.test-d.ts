@@ -1,6 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest';
 
-import type { Simplify } from '../../src/object/simplify';
+import type { Simplify } from '../../../src/object/simplify';
 
 describe('simplify', () => {
   describe('Simplify', () => {

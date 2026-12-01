@@ -1,6 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest';
 
-import type { SetFields } from '../../src';
+import type { SetFields } from '../../../src';
 
 describe('set-fields', () => {
   describe('SetFields', () => {
