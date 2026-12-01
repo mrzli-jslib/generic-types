@@ -8,7 +8,8 @@ import type { Simplify } from './simplify';
  * it applies to each member, and the keys must be common to all members.
  *
  * @template TObject - The object type to remove properties from.
- * @template TKeys - The keys to remove. Each must be a key of `TObject`.
+ * @template TKeys - The keys to remove. A key that is not a key of `TObject` is a
+ * compile error.
  *
  * @example
  * ```ts
