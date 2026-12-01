@@ -5,25 +5,10 @@ Reusable generic TypeScript types. The library has only types and no runtime cod
 ## Usage
 
 ```ts
-import type {
-  AnyObject,
-  SetFields,
-  SetRequired,
-  Simplify,
-  StrictOmit,
-} from '@mrzli-jslib/generic-types';
+import type { SetFields, SetRequired, Simplify, StrictOmit } from '@mrzli-jslib/generic-types';
 ```
 
 ## API
-
-#### `AnyObject`
-
-An object with string keys and values of any type. Use it when the shape of the object is not known in advance and its values should be usable without type narrowing. Any object type is assignable to it, interfaces included, and so are arrays and functions.
-
-```ts
-const config: AnyObject = { name: 'app', retries: 3 };
-const retries: number = config.retries;
-```
 
 #### `SetFields<TObject, TFields>`
 
