@@ -9,6 +9,10 @@ import type { Simplify } from './simplify';
  * A value of type `unknown` or `any` stays as it is, because `undefined`
  * cannot be removed from it.
  *
+ * @template TObject - The object type to change.
+ * @template TKeys - The keys to make required. A key that is not a key of
+ * `TObject` is a compile error.
+ *
  * @example
  * ```ts
  * interface User {
