@@ -1,6 +1,9 @@
+import type { Simplify } from './simplify';
+
 /**
  * Makes the selected properties required and excludes `undefined` from their
- * value types. All other properties are left unchanged.
+ * value types. All other properties, including index signatures, are left
+ * unchanged. On a union of object types, it applies to each member.
  *
  * @example
  * ```ts
@@ -18,6 +21,15 @@
  * // }
  * ```
  */
-export type SetRequired<TObject, TKeys extends keyof TObject> = Omit<TObject, TKeys> & {
-  [TKey in TKeys]-?: Exclude<TObject[TKey], undefined>;
-};
+export type SetRequired<TObject, TKeys extends keyof TObject> = TObject extends unknown
+  ? Simplify<
+      {
+        [TKey in keyof TObject as TKey extends TKeys ? never : TKey]: TObject[TKey];
+      } & {
+        [TKey in keyof TObject as TKey extends TKeys ? TKey : never]-?: Exclude<
+          TObject[TKey],
+          undefined
+        >;
+      }
+    >
+  : never;

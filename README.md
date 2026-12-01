@@ -21,7 +21,7 @@ const retries: number = config.retries;
 
 #### `SetFields<TObject, TFields>`
 
-Replaces the selected properties of `TObject`, including their value types and modifiers. The properties not listed in `TFields` stay unchanged.
+Replaces the selected properties of `TObject`, including their value types and modifiers. The properties not listed in `TFields`, including index signatures, stay unchanged. On a union of object types, it applies to each member.
 
 ```ts
 type User = {
@@ -40,7 +40,7 @@ type EditableUser = SetFields<User, { readonly id: string; name?: string }>;
 
 #### `SetRequired<TObject, TKeys>`
 
-Makes the properties `TKeys` of `TObject` required and removes `undefined` from their value types. The other properties stay unchanged.
+Makes the properties `TKeys` of `TObject` required and removes `undefined` from their value types. The other properties, including index signatures, stay unchanged. On a union of object types, it applies to each member.
 
 ```ts
 type User = {

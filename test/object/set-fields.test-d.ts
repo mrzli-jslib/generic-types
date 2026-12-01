@@ -1,0 +1,59 @@
+import { describe, expectTypeOf, it } from 'vitest';
+
+import type { SetFields } from '../../src';
+
+describe('set-fields', () => {
+  describe('SetFields', () => {
+    it('replaces the value types and modifiers of the fields', () => {
+      interface Input {
+        id: number;
+        readonly name: string;
+        active?: boolean;
+        note?: string;
+      }
+
+      expectTypeOf<
+        SetFields<Input, { readonly id: string; name?: string; active: boolean }>
+      >().toEqualTypeOf<{
+        readonly id: string;
+        name?: string;
+        active: boolean;
+        note?: string;
+      }>();
+    });
+
+    it('leaves the object unchanged without fields', () => {
+      interface Input {
+        readonly id: number;
+        name?: string;
+      }
+
+      expectTypeOf<SetFields<Input, {}>>().toEqualTypeOf<{
+        readonly id: number;
+        name?: string;
+      }>();
+    });
+
+    it('keeps the index signature and the other known properties', () => {
+      interface Input {
+        [key: string]: number | string | undefined;
+        known?: number;
+        other: number;
+      }
+
+      expectTypeOf<SetFields<Input, { known: string }>>().toEqualTypeOf<{
+        [key: string]: number | string | undefined;
+        known: string;
+        other: number;
+      }>();
+    });
+
+    it('applies to each member of a union', () => {
+      type Input = { kind: 'a'; aa?: number } | { kind: 'b'; bb?: string };
+
+      expectTypeOf<SetFields<Input, { readonly kind: 'c' }>>().toEqualTypeOf<
+        { readonly kind: 'c'; aa?: number } | { readonly kind: 'c'; bb?: string }
+      >();
+    });
+  });
+});
