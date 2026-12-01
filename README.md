@@ -40,7 +40,7 @@ type EditableUser = SetFields<User, { readonly id: string; name?: string }>;
 
 #### `SetRequired<TObject, TKeys>`
 
-Makes the properties `TKeys` of `TObject` required and removes `undefined` from their value types. The other properties, including index signatures, stay unchanged. On a union of object types, it applies to each member.
+Makes the properties `TKeys` of `TObject` required and removes `undefined` from their value types. The other properties, including index signatures, stay unchanged. On a union of object types, it applies to each member. A value of type `unknown` or `any` stays as it is, because `undefined` cannot be removed from it.
 
 ```ts
 type User = {

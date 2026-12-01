@@ -56,6 +56,18 @@ describe('set-required', () => {
       }>();
     });
 
+    it('leaves unknown and any values as they are', () => {
+      interface Input {
+        first?: unknown;
+        second?: any;
+      }
+
+      expectTypeOf<SetRequired<Input, 'first' | 'second'>>().toEqualTypeOf<{
+        first: unknown;
+        second: any;
+      }>();
+    });
+
     it('applies to each member of a union', () => {
       type Input = { kind?: 'a'; aa?: number } | { kind?: 'b'; bb?: string };
 

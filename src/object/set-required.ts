@@ -5,6 +5,9 @@ import type { Simplify } from './simplify';
  * value types. All other properties, including index signatures, are left
  * unchanged. On a union of object types, it applies to each member.
  *
+ * A value of type `unknown` or `any` stays as it is, because `undefined`
+ * cannot be removed from it.
+ *
  * @example
  * ```ts
  * type User = {
