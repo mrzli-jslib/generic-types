@@ -12,7 +12,7 @@ import type { AnyObject, SetFields, SetRequired } from '@mrzli-jslib/generic-typ
 
 #### `AnyObject`
 
-An object with string keys and values of any type. Use it when the shape of the object is not known in advance and its values should be usable without type narrowing.
+An object with string keys and values of any type. Use it when the shape of the object is not known in advance and its values should be usable without type narrowing. Any object type is assignable to it, interfaces included, and so are arrays and functions.
 
 ```ts
 const config: AnyObject = { name: 'app', retries: 3 };
