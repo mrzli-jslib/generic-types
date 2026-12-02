@@ -1,4 +1,4 @@
-export * from './set-property-types';
-export * from './set-required';
-export * from './simplify';
-export * from './strict-omit';
+export type * from './set-property-types';
+export type * from './set-required';
+export type * from './simplify';
+export type * from './strict-omit';

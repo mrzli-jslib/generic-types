@@ -1,1 +1,1 @@
-export * from './object';
+export type { SetPropertyTypes, SetRequired, Simplify, StrictOmit } from './object';
