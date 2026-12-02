@@ -7,8 +7,8 @@ import type { Simplify } from './simplify';
  * signatures, are left unchanged. On a union of object types, it applies to
  * each member, and the keys must be common to all members.
  *
- * @template TObject - The object type to change.
- * @template TTypes - The replacement properties. A key that is not a key of
+ * @template TObject The object type to change.
+ * @template TTypes The replacement properties. A key that is not a key of
  * `TObject` is a compile error.
  *
  * @example

@@ -3,7 +3,7 @@
  * the properties' modifiers and the index signatures. It makes no property
  * required or optional and rejects nothing at compile time.
  *
- * @template TObject - The object type to flatten, usually an intersection.
+ * @template TObject The object type to flatten, usually an intersection.
  *
  * @example
  * ```ts

@@ -7,8 +7,8 @@ import type { Simplify } from './simplify';
  * unchanged. The result is one flat object type. On a union of object types,
  * it applies to each member, and the keys must be common to all members.
  *
- * @template TObject - The object type to remove properties from.
- * @template TKeys - The keys to remove. A key that is not a key of `TObject` is a
+ * @template TObject The object type to remove properties from.
+ * @template TKeys The keys to remove. A key that is not a key of `TObject` is a
  * compile error.
  *
  * @example
